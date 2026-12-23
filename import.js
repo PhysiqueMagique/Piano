@@ -213,7 +213,7 @@ function makeSong(raw, {id, title, hands}) {
   const gaps = []; for (const v of used) { let p = null; for (const n of keep) if (n.v === v) { if (p != null && n.t - p > .06) gaps.push(n.t - p); p = n.t } } gaps.sort((a, b) => a - b);
   const quick = gaps[Math.floor(gaps.length * .25)] || 1, tempo = raw.tempo.filter(([, b]) => b >= 10 && b <= 600); if (!tempo.length || tempo[0][0] > 1e-6) tempo.unshift([0, tempo[0]?.[1] || 100]);
   const parts = []; for (let i = 0; i < list.length; i += 13) parts.push([list.length > 14 ? `${group}, mesures ${list[i][1]} à ${(list[i + 13]?.[1] ?? lastL + 1) - 1}` : group, list.slice(i, i + 13)]);
-  return {id, title, composer: raw.composer, own: true, tempo: tempo.map(([t, b]) => [I(t), Math.round(b * 100) / 100]), beats: 4, flats: raw.flats, zoom: Math.round(Math.max(.6, Math.min(2, .33 / quick)) * 100) / 100, speed: 60,
+  return {id, title, composer: raw.composer, own: true, tempo: tempo.map(([t, b]) => [I(t), Math.round(b * 100) / 100]), beats: 4, flats: raw.flats, zoom: Math.round(Math.max(.6, Math.min(2, .33 / quick)) * 100) / 100,
     voices: used.map(v => base[v]), parts, unit: U, end: I(raw.end), bars: raw.bars.map(b => [b.l, I(b.t), 0, b.s]),
     notes: keep.map(n => { const o = [I(n.t), Math.max(I(n.d), 1), n.m, used.indexOf(n.v), n.s || names[n.m % 12]]; if (Math.abs(n.r - n.d) > .01) o.push(I(n.r)); return o })};
 }
