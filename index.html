@@ -57,7 +57,7 @@ header .g .rnd{padding:0}
 </style>
 <header>
   <div class="t"><button id="pick" aria-expanded="false" aria-controls="lib"><span><h1 id="title">Sonate au clair de lune</h1><small id="sub">Beethoven</small></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-  <div class="g seg" id="mv" role="group" aria-label="Mouvement"><span class="cap long">Mouvement</span><span class="cap short">Mvt</span><button data-i="clair-de-lune-1">1er</button><button data-i="clair-de-lune-2">2e</button><button data-i="clair-de-lune-3">3e</button></div>
+  <div class="g seg" id="mv" role="group" aria-label="Mouvement"><span class="cap long">Mouvement</span><span class="cap short">Mvt</span><button data-n="1">1er</button><button data-n="2">2e</button><button data-n="3">3e</button></div>
   <div class="g" id="vit" role="group" aria-label="Vitesse"><span class="cap">Vitesse</span><button class="rnd" id="slow" aria-label="Moins vite">−</button><select id="spd" aria-label="Vitesse en pourcentage"></select><button class="rnd" id="fast" aria-label="Plus vite">+</button></div>
   <div class="g" id="rep"><button id="loop" aria-pressed="false">Répéter</button><span id="range" hidden>mes. <select id="from" aria-label="De la mesure"></select> à <select id="to" aria-label="À la mesure"></select></span></div>
   <div class="g" id="son" role="group" aria-label="Son"><button class="ic" id="mute" aria-label="Son du piano" aria-pressed="true"></button><input type="range" id="vol" min="0" max="100" aria-label="Volume du piano"></div>
@@ -130,10 +130,10 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;ba
 #set select{background:#d5dfd6;max-width:210px}
 #set input[type=checkbox]{width:26px;height:26px;accent-color:#1f5263;flex:none}
 #set p{margin:12px 0 0;font-size:14px;line-height:1.4}
-@media (max-height:520px){#pick h1{font-size:18px}#pick small{display:none}header{padding-top:4px;flex-wrap:nowrap;overflow-x:auto}header>*{flex:none}body>#parts{display:none}#bar{flex-wrap:nowrap;overflow-x:auto;padding:6px 12px;gap:10px}#bar>*{flex:none}}
+@media (max-height:520px){#pick h1{font-size:18px}#pick small{display:none}header{padding-top:4px;flex-wrap:nowrap;overflow-x:auto}header>*{flex:none}header .t{flex:0 0 200px!important}body>#parts{display:none}#bar{flex-wrap:nowrap;overflow-x:auto;padding:6px 12px;gap:10px}#bar>*{flex:none}}
 @media (max-width:1330px){#bar{gap:6px!important;font-size:16px}#bar #preview{font-size:16px;padding:0 4px}}
 @media (max-width:1500px){#bar .seg button,#bar .v{padding:0 9px}#bar{gap:8px}#mes{min-width:88px}#play{min-width:112px}#bar .rnd{width:36px}}
-@media (max-width:1180px){header .t{flex:1}#mv,#vit,#rep{order:2}#rep{margin-right:auto}}
+@media (max-width:1180px){header .t{flex:1 0 220px}#mv,#vit,#rep{order:2}#rep{margin-right:auto}}
 @media (max-width:600px){h1{font-size:19px}#pick small{font-size:14px}header{gap:6px;padding:8px 10px 0}header .t{flex:1 0 calc(100% - 262px)}#vol{width:84px;margin-right:8px}#parts{padding:8px 10px}#rep #loop{padding:0 10px}#bar{gap:6px;padding:0 10px 8px}#bar button{padding:0 9px}#play{min-width:104px}#bar .rnd{width:40px;padding:0}#mes{min-width:88px}#voices,#mode{width:100%}#voices button,#mode button{flex:1;font-size:15px;white-space:normal;line-height:1.05;text-align:left}#mode button{text-align:center}}
 </style>
 <main id="stage">
@@ -168,8 +168,8 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;ba
     <label>Entendre aussi les voix décochées <input type="checkbox" id="ghost"></label>
     <p id="namesNote">Sur la partition, une même touche peut porter un autre nom : si dièse pour do, mi dièse pour fa, fa double dièse pour sol, do bémol pour si.</p>
     <p>Le point rouge sur le clavier marque le do central.</p>
-    <p>Clair de lune : chaque passage est écrit une seule fois, sans les reprises. Au 3e mouvement, la mesure 65 (première fin) est donc omise, et les trilles sont détaillés note par note.</p>
-    <p>Clair de lune : notes relevées sur l’édition Durand de 1915 et comparées à deux autres éditions. Encodage : Craig Stuart Sapp. Sons : Salamander Grand Piano, Alexander Holm, CC BY 3.0.</p>
+    <p>Sonates de Beethoven : chaque passage est écrit une seule fois, sans les reprises. Les mesures d’une « première fois » sont donc omises. Les trilles, les gruppettos et les petites notes sont détaillés note par note.</p>
+    <p>Notes relevées sur l’édition Durand de 1915 (encodage : Craig Stuart Sapp) et comparées aux versions de Mutopia et de DCML (EPFL). Sons : Salamander Grand Piano, Alexander Holm, CC BY 3.0.</p>
     <p id="wake"></p>
     
   </section>
@@ -178,12 +178,12 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;ba
 <script src="import.js"></script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.()</script>
 <script>
 {
-const $=i=>document.getElementById(i), SONGS=['clair-de-lune-1','clair-de-lune-2','clair-de-lune-3'];
+const $=i=>document.getElementById(i), WORKS=[['clair-de-lune','Sonate au clair de lune'],['pathetique','Sonate pathétique'],['tempete','Sonate « La Tempête »']], SONGS=WORKS.flatMap(([w])=>[1,2,3].map(n=>w+'-'+n)), workOf=id=>SONGS.includes(id)?id.slice(0,-2):null;
 const SHARP=['do','do♯','ré','ré♯','mi','fa','fa♯','sol','sol♯','la','la♯','si'], FLAT=['do','ré♭','ré','mi♭','mi','fa','sol♭','sol','la♭','la','si♭','si'];
 const COL=['#58c6c4','#ffd84f','#ff8b74'], INK=['#05262b','#33270a','#430f05'], isB=m=>[1,3,6,8,10].includes(m%12);
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}, write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 // G: settings for the whole app. P: speed, voices, loop and place, kept for each movement.
-const G={mode:'flow',names:'key',lead:2,vol:80,mute:false,click:false,ghost:false,song:SONGS[0],keyNames:true,noteNames:true,preview:'beat'};
+const G={mode:'flow',names:'key',lead:2,vol:80,mute:false,click:false,ghost:false,song:SONGS[0],keyNames:true,noteNames:true,preview:'beat',mvts:{}};
 {const old=read('piano-reglages')||read('piano-'+SONGS[0])||{};for(const k in G)if(k in old)G[k]=old[k];if(typeof G.preview==='boolean')G.preview=G.preview?'beat':'off';if(typeof G.song==='number')G.song=SONGS[G.song]||SONGS[0]}
 const speeds={};   // for this visit only: every piece starts at 100 %
 let P={}, song=null, N=SHARP, notes=[], secs=[], bars=[], beats=[], downs=new Set(), end=0, longest=1, pos=0, playing=false, target=null, guard=0, idx=0, last=0, raf=0, got=new Set(), tick=0, wantSong='';
@@ -255,7 +255,10 @@ function size(){
   let nW=0;for(let m=lo;m<=hi;m++)if(!isB(m))nW++;W=w/nW;xs={};let i=0;
   const off={1:-.09,3:.09,6:-.11,8:0,10:.11};
   for(let m=lo;m<=hi;m++)if(isB(m))xs[m]=(i+off[m%12])*W;else{xs[m]=(i+.5)*W;i++}
-  rot=W<27;fs=rot?Math.max(12,Math.min(15,W*.62)):Math.max(14,Math.min(20,W*.44));ppb=(rot?128:Math.max(92,Math.min(138,H/4.4)))*(song?.zoom||1);if(song)draw()}
+  rot=W<27;fs=rot?Math.max(12,Math.min(15,W*.62)):Math.max(14,Math.min(20,W*.44));ppb=rot?128:Math.max(92,Math.min(138,H/4.4));if(song)draw()}
+/* height of a moment above the start, and back: slow passages full of small notes are drawn taller than fast ones */
+let scale=[[0,1,0]];
+const up=t=>{let q=scale[0];for(const s of scale)if(s[0]<=t)q=s;return q[2]+(t-q[0])*q[1]}, back=x=>{let q=scale[0];for(const s of scale)if(s[2]<=x)q=s;return q[0]+(x-q[2])/q[1]};
 const F=(s,w=800)=>`${w} ${s}px "Alegreya Sans",sans-serif`;
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
 const wid={};
@@ -274,7 +277,7 @@ function draw(){
   const c=lc,w=$('stage').clientWidth;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,H);
   c.fillStyle='#04141b55';for(let m=lo;m<=hi;m++)if(isB(m))c.fillRect(xs[m]-W*.3,0,W*.6,H);
   c.fillStyle='#a9c3c640';for(let m=lo;m<=hi;m++)if(m%12===0)c.fillRect(xs[m]-W/2-.5,0,1,H);
-  const top=pos+H/ppb, y=t=>H-(t-pos)*ppb;
+  const x0=up(pos), top=back(x0+H/ppb), y=t=>H-(up(t)-x0)*ppb;
   for(const b of beats){if(b<pos-.3)continue;if(b>top)break;c.fillStyle=downs.has(b)?'#a9c3c6a0':'#a9c3c626';c.fillRect(0,y(b)-.5,w,downs.has(b)?1.5:1)}
   c.font=F(15,700);c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#d5e2df';
   for(let i=bi(pos-.3);i<bars.length&&bars[i].t<top;i++)if(bars[i].l)c.fillText(String(bars[i].l),6,y(bars[i].t)-6);
@@ -333,7 +336,7 @@ function ui(){
   if(!song)return;
   $('play').innerHTML=stepping()?I.play+'Suivant':playing?I.pause+'Pause':I.play+'Jouer';
   document.querySelectorAll('#mode button').forEach(b=>press(b,b.dataset.m===G.mode));
-  document.querySelectorAll('#mv button').forEach(b=>press(b,b.dataset.i===wantSong));
+  document.querySelectorAll('#mv button').forEach(b=>press(b,b.dataset.n===wantSong.slice(-1)));
   document.querySelectorAll('#voices button').forEach(b=>press(b,P.on[b.dataset.v]));
   $('spd').value=P.spd;press($('loop'),P.loop);$('range').hidden=!P.loop;$('from').value=P.from;$('to').value=P.to;
   const off=G.mute||!G.vol;$('mute').innerHTML=off?I.off:I.on;press($('mute'),!off);
@@ -347,7 +350,7 @@ function goBar(d){if(!song)return;const i=bi(pos),was=playing,p=bars[Math.max(0,
 function setRange(a,z){P.from=a;P.to=Math.max(a,z);if(pos<A()||pos>=Z())seek(stepping()?snap(A()):A());redraw()}
 $('play').onclick=go;$('prev').onclick=()=>goBar(-1);$('next').onclick=()=>goBar(1);
 $('mode').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||!song)return;if(playing)pause();G.mode=m;stepped=false;seek(stepping()?snap(pos):Math.max(0,pos));redraw()};
-$('mv').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i&&(i!==wantSong||!song))load(i)};
+$('mv').onclick=e=>{const n=e.target.closest('button')?.dataset.n,i=(workOf(wantSong||G.song)||WORKS[0][0])+'-'+n;if(n&&(i!==wantSong||!song))load(i)};
 $('voices').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v==null)return;P.on[v]=P.on[v]?0:1;if(!P.on.some(Boolean))P.on=P.on.map((x,i)=>i==v?0:1);if(stepping())seek(snap(pos));redraw()};
 $('spd').innerHTML=Array.from({length:29},(_,i)=>`<option value="${i*5+10}">${i*5+10} %</option>`).join('');
 const speed=v=>{if(!song)return;speeds[song.id]=P.spd=Math.max(10,Math.min(150,v));redraw()};$('slow').onclick=()=>speed(P.spd-5);$('fast').onclick=()=>speed(P.spd+5);$('spd').onchange=e=>speed(+e.target.value);
@@ -381,7 +384,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing
 /* lanes: tap = play / next, drag = move through the piece */
 {const el=$('lanes');let d=null;
  el.onpointerdown=e=>{if(!$('set').hidden){$('gear').click();return}if(!$('lib').hidden){shelf(false);return}if(focused&&!$('drawer').hidden){drawer(false);return}if(d||!song)return;d={id:e.pointerId,y:e.clientY,p:pos,mv:false};el.setPointerCapture(e.pointerId)};
- el.onpointermove=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y;if(!d.mv&&Math.abs(dy)>10){d.mv=true;if(playing)pause();d.p=pos;d.y=e.clientY;return}if(d.mv){seek(Math.max(0,Math.min(end-.01,d.p+dy/ppb)));run()}};
+ el.onpointermove=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y;if(!d.mv&&Math.abs(dy)>10){d.mv=true;if(playing)pause();d.p=up(pos);d.y=e.clientY;return}if(d.mv){seek(Math.max(0,Math.min(end-.01,back(d.p+dy/ppb))));run()}};
  el.onpointerup=e=>{if(!d||e.pointerId!==d.id)return;const mv=d.mv;d=null;if(!mv)return go();if(P.loop&&(pos<A()||pos>=Z()))seek(A());if(stepping())seek(snap(pos));save();run()};
  el.onpointercancel=()=>{d=null}}
 
@@ -428,12 +431,13 @@ const files={}, own=()=>[...folder,...(read('piano-morceaux')||[])], fetched=id=
 const get=async id=>{if(SONGS.includes(id))return fetched(id);if(id.startsWith('f:'))return fromFolder(id);const j=read('piano-morceau-'+id);if(!j)throw 0;return j};
 async function load(i){
   if(playing)pause();else if(song){save();hush()}
-  wantSong=i;document.querySelectorAll('#mv button').forEach(b=>press(b,b.dataset.i===i));let j;
+  wantSong=i;document.querySelectorAll('#mv button').forEach(b=>press(b,b.dataset.n===i.slice(-1)));let j;
   try{j=await get(i)}catch{if(wantSong===i){$('tip').hidden=false;$('tip').textContent='Ce morceau n’a pas pu être chargé. Choisissez-le de nouveau dans la liste.';wantSong=''}return}
   if(wantSong!==i)return;
-  const u=j.unit;song=j;G.song=i;N=j.flats?FLAT:SHARP;end=j.end/u;stepped=false;playing=false;target=null;shown='';
+  const u=j.unit;song=j;G.song=i;if(workOf(i))G.mvts={...G.mvts,[workOf(i)]:i};N=j.flats?FLAT:SHARP;if(j.keys)N=N.map((x,k)=>isB(k)?j.keys[[1,3,6,8,10].indexOf(k)]:x);end=j.end/u;stepped=false;playing=false;target=null;shown='';
   bars=j.bars.map(([l,t,up,st])=>({l,t:t/u,up:up/u,st:st||1}));downs=new Set(bars.filter(b=>b.l).map(b=>b.t));
-  beats=bars.flatMap((b,k)=>{const z=bars[k+1]?.t??end,q=[];for(let t=b.t;t<z-1e-3;t+=b.st)q.push(t);return q});
+  beats=bars.flatMap((b,k)=>{const z=bars[k+1]?.t??end,q=[];for(let t=b.t;t<z-1e-3;t+=b.st)q.push(t);if(!b.l&&!k&&q.length){const f=z-Math.floor((z-b.t)/b.st+1e-6)*b.st;q.length=1;for(let t=f>b.t+1e-3?f:f+b.st;t<z-1e-3;t+=b.st)q.push(t)}return q});   // a pickup counts back from bar 1
+  {let x=0,p=null;scale=(Array.isArray(j.zoom)?j.zoom:[[0,j.zoom||1]]).map(([t,z])=>{t/=u;if(p)x+=(t-p[0])*p[1];return p=[t,z,x]})}
   notes=j.notes.map(([t,d,m,v,s,r])=>({t:t/u,d:d/u,m,v,s,r:(r??d)/u,c:j.voices[v].c}));longest=Math.max(...notes.map(n=>n.d));
   lo=Math.min(...notes.map(n=>n.m));hi=Math.max(...notes.map(n=>n.m));while(hi-lo<48){if(lo>21)lo--;if(hi<108&&hi-lo<48)hi++}if(isB(lo))lo--;if(isB(hi))hi++;need(lo,hi);
   const o=bars.filter(b=>b.l).map(b=>b.l), q=read('piano-'+j.id)||{}, ok=l=>o.includes(l);
@@ -455,7 +459,7 @@ async function load(i){
   rows.forEach(r=>r.className='row');$('parts').replaceChildren(...rows);
   pos=0;seek(Math.max(0,Math.min(end-1,P.pos)));if(stepping())seek(snap(pos));size();ui();save()}
 const ro=new ResizeObserver(size);ro.observe($('stage'));
-startFolder().then(()=>load(SONGS.includes(G.song)||own().some(p=>p.id===G.song)?G.song:SONGS[0])).then(()=>SONGS.forEach(id=>get(id).catch(()=>{})));
+startFolder().then(()=>load(SONGS.includes(G.song)||own().some(p=>p.id===G.song)?G.song:SONGS[0])).then(()=>SONGS.filter(id=>workOf(id)===workOf(G.song)).forEach(id=>get(id).catch(()=>{})));
 
 /* ---------- my pieces ---------- */
 let raw=null, picked=null, editing=null, asking=null;
@@ -467,7 +471,7 @@ function shelf(open,view){
 const btn=(label,cls,fn,icon)=>{const b=document.createElement('button');b.type='button';b.className=cls;if(icon){b.innerHTML=icon;b.setAttribute('aria-label',label)}else b.textContent=label;b.onclick=fn;return b};
 function list(){
   const rows=[], mine=own();
-  {const li=document.createElement('li'),b=btn('Sonate au clair de lune','',()=>{shelf(false);if(!SONGS.includes(wantSong))load(SONGS[0])}),m=document.createElement('small');m.textContent='Beethoven, trois mouvements';b.append(m);li.append(b);li.setAttribute('aria-current',SONGS.includes(wantSong));rows.push(li)}
+  for(const [w,name] of WORKS){const li=document.createElement('li'),b=btn(name,'',()=>{shelf(false);if(workOf(wantSong)!==w)load(SONGS.includes(G.mvts[w])?G.mvts[w]:w+'-1')}),m=document.createElement('small');m.textContent='Beethoven, trois mouvements';b.append(m);li.append(b);li.setAttribute('aria-current',workOf(wantSong)===w);rows.push(li)}
   for(const p of mine){
     const li=document.createElement('li');li.setAttribute('aria-current',p.id===wantSong);
     if(asking===p.id){const q=document.createElement('span');q.style.cssText='flex:1;padding:0 10px;font-weight:700';q.textContent=p.file?'Supprimer le fichier « '+p.file+' » de la tablette ?':'Supprimer « '+p.title+' » ?';li.append(q,btn('Supprimer','bad',()=>remove(p.id)),btn('Garder','plain',()=>{asking=null;list()}))}
